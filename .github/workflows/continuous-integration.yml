@@ -18,7 +18,7 @@ jobs:
           echo "::add-matcher::.github/problemMatchers/eslint.json"
           echo "::add-matcher::.github/problemMatchers/tsc.json"
       - name: Use Node.js v20
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: yarn
