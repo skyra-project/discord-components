@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file.
 
+# [4.0.3](https://github.com/skyra-project/discord-components/compare/v4.0.2...v4.0.3) - (2026-12-28)
+
+## 🐛 Bug Fixes
+
+- Update IMAGE_EXTENSION regex to allow query parameters ([c46be71](https://github.com/skyra-project/discord-components/commit/c46be71c74817f0adeeedabf33090109b064e4d9))
+- **deps:** Update all non-major dependencies ([98ad326](https://github.com/skyra-project/discord-components/commit/98ad326a34e55554bd1f7fccd35dbe16f5aacb2f))
+- **deps:** Update all non-major dependencies ([a457093](https://github.com/skyra-project/discord-components/commit/a457093ab707c05a5473daad6b497daa37453093))
+- **deps:** Update all non-major dependencies ([bfe1597](https://github.com/skyra-project/discord-components/commit/bfe15974bc6f411c3519e0a10c88c6b8706257ad))
+- **deps:** Update all non-major dependencies ([28a606f](https://github.com/skyra-project/discord-components/commit/28a606f41b583379bf930c9f93e3c780a2e7f372))
+- **deps:** Update all non-major dependencies ([df5570f](https://github.com/skyra-project/discord-components/commit/df5570f54bf3638b0066cc1f60ce2d4d0f50a97b))
+- **deps:** Update all non-major dependencies ([cbb5c42](https://github.com/skyra-project/discord-components/commit/cbb5c4230d0a19e713ac4fbb76e55d7dcb0ba558))
+
 # [4.0.2](https://github.com/skyra-project/discord-components/compare/v4.0.1...v4.0.2) - (2025-06-18)
 
 ## 🐛 Bug Fixes
