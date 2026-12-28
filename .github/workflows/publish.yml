@@ -1,13 +1,32 @@
 name: Publish
+run-name: Publish Skyra Discord Components
 
 on:
   workflow_dispatch:
     inputs:
-      is-alpha:
-        type: boolean
+      skip-automatic-bump:
+        description: Whether to skip the automatic bumping of the package version
         required: false
         default: false
-        description: Whether to publish an alpha version or not
+        type: boolean
+      prNumber:
+        description: The number of the PR that is being deployed
+        required: false
+        type: string
+      ref:
+        description: The branch that is being deployed. Should be a branch on the given repository
+        required: false
+        default: main
+        type: string
+      prerelease:
+        description: Whether to publish a prerelease version (default `false`)
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  id-token: write
+  contents: write
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.head_ref || github.ref }}
@@ -20,15 +39,18 @@ jobs:
     if: github.repository_owner == 'skyra-project'
     steps:
       - name: Checkout Project
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
-          ref: main
+          ref: ${{ inputs.ref || 'main' }}
           token: ${{ secrets.SKYRA_TOKEN }}
+
       - name: Install dependencies
         uses: sapphiredev/.github/actions/install-yarn-dependencies@main
         with:
           node-version: 24
+          package-manager-cache: false
+
       - name: Configure Git
         run: |
           git remote set-url origin "https://${GITHUB_TOKEN}:x-oauth-basic@github.com/${GITHUB_REPOSITORY}.git"
@@ -38,44 +60,118 @@ jobs:
           GITHUB_USER: github-actions[bot]
           GITHUB_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
       - name: Update generated readme files
         run: yarn inject
+
       - name: Build code
         run: yarn build
+
       - name: Bump Versions and make release
+        id: bump
         working-directory: packages/core
         run: |
-          if [ "${{ github.event.inputs.is-alpha }}" == "true" ]; then
-            yarn bump --preid alpha --github-release-pre-release
+          case "${EVENT_NAME}" in
+            push)
+              if [ "${REF}" != "refs/heads/main" ]; then
+                echo "Push-triggered publishing is only supported from main (got ${REF})." >&2
+                exit 1
+              fi
+              TAG=next
+              ;;
+            workflow_dispatch)
+              TAG=latest
+              ;;
+            pull_request)
+              if [[ ! "${PR_NUMBER}" =~ ^[0-9]+$ ]]; then
+                echo "A valid pr-number input is required for pull request publishing." >&2
+                exit 1
+              fi
+              TAG="pr-${PR_NUMBER}"
+              ;;
+            *)
+              echo "Publishing is not supported for the ${EVENT_NAME} event." >&2
+              exit 1
+              ;;
+          esac
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+
+          if [ "${{ inputs.prerelease }}" = "true" ] && [ -n "${{ inputs.prNumber }}" ]; then
+            yarn bump --preid "${TAG}.$(git rev-parse --verify --short HEAD)" --skip-changelog
+          elif [ "${{ inputs.skip-automatic-bump }}" = "true" ]; then
+            yarn bump --skip-automatic-bump
           else
             yarn bump
           fi
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          EVENT_NAME: ${{ github.event_name }}
+          REF: ${{ github.ref }}
+          PR_NUMBER: ${{ inputs.prNumber }}
+
       - name: Store new version
         id: store-new-version
         working-directory: packages/core
         run: echo "new_version=$(jq -r '.version' ./package.json)" >> "$GITHUB_OUTPUT"
+
       - name: Set version of react package
         working-directory: packages/react
         run: yarn version ${{ steps.store-new-version.outputs.new_version }} --immediate
+
       - name: Copy changelog over
         working-directory: packages/react
         run: cp ../core/CHANGELOG.md CHANGELOG.md
+
       - name: Push changed package.json to github
         run: |
           git add packages/react/package.json packages/react/CHANGELOG.md
           git commit -m "chore(react): update package version to ${{ steps.store-new-version.outputs.new_version }}"
           git push origin main
-      - name: Configure yarn
-        run: |
-          yarn config set npmAuthToken ${NODE_AUTH_TOKEN}
-          yarn config set npmPublishRegistry "https://registry.yarnpkg.com"
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_PUBLISH_TOKEN }}
+
       - name: Publish @skyra/discord-components-core
         working-directory: packages/core
-        run: yarn npm publish
+        run: |
+          TAG="${{ steps.bump.outputs.tag }}"
+
+          if [ -n "${NODE_AUTH_TOKEN}" ]; then
+            yarn config set npmAuthToken "${NODE_AUTH_TOKEN}"
+          fi
+          yarn config set npmPublishRegistry "https://registry.yarnpkg.com"
+
+          # Detect whether the current Yarn version is eligible for publishing with provenance (v4.9.0 or later)
+          FLAG=$([ $(node -p "require('semver').gte('$(yarn --version)', '4.9.0')") = true ] && echo '--provenance' || echo '')
+
+          PUBLISH_ARGS=()
+          if [ -n "${TAG}" ] && [ "${TAG}" != 'pr-' ]; then
+            PUBLISH_ARGS+=(--tag "${TAG}")
+          fi
+          if [ -n "${FLAG}" ]; then
+            PUBLISH_ARGS+=("${FLAG}")
+          fi
+
+          yarn install --immutable
+          yarn npm publish "${PUBLISH_ARGS[@]}"
+
       - name: Publish @skyra/discord-components-react
         working-directory: packages/react
-        run: yarn npm publish
+        run: |
+          TAG="${{ steps.bump.outputs.tag }}"
+
+          if [ -n "${NODE_AUTH_TOKEN}" ]; then
+            yarn config set npmAuthToken "${NODE_AUTH_TOKEN}"
+          fi
+          yarn config set npmPublishRegistry "https://registry.yarnpkg.com"
+
+          # Detect whether the current Yarn version is eligible for publishing with provenance (v4.9.0 or later)
+          FLAG=$([ $(node -p "require('semver').gte('$(yarn --version)', '4.9.0')") = true ] && echo '--provenance' || echo '')
+
+          PUBLISH_ARGS=()
+          if [ -n "${TAG}" ] && [ "${TAG}" != 'pr-' ]; then
+            PUBLISH_ARGS+=(--tag "${TAG}")
+          fi
+          if [ -n "${FLAG}" ]; then
+            PUBLISH_ARGS+=("${FLAG}")
+          fi
+
+          yarn install --immutable
+          yarn npm publish "${PUBLISH_ARGS[@]}"
