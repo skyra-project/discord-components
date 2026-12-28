@@ -11,14 +11,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Core Labels
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           path: core-labels
           sparse-checkout: .github/labels.yml
           sparse-checkout-cone-mode: false
           repository: 'sapphiredev/.github'
       - name: Checkout Overwrite Labels
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           path: overwrite-labels
           sparse-checkout: .github/labels.yml
@@ -27,7 +27,7 @@ jobs:
         run: |
           yq '. *+ load("core-labels/.github/labels.yml")' overwrite-labels/.github/labels.yml > labels.yml
       - name: Run Label Sync
-        uses: crazy-max/ghaction-github-labeler@v5
+        uses: crazy-max/ghaction-github-labeler@v7
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           yaml-file: labels.yml
