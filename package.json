@@ -47,9 +47,6 @@
 		"rimraf": "^6.1.6",
 		"typescript": "^6.0.3"
 	},
-	"resolutions": {
-		"@astrojs/starlight/@astrojs/mdx": "~8.1.6"
-	},
 	"commitlint": {
 		"extends": [
 			"@commitlint/config-conventional"
@@ -63,5 +60,5 @@
 		"node": ">=24",
 		"npm": ">=11"
 	},
-	"packageManager": "yarn@4.10.3"
+	"packageManager": "yarn@4.19.0"
 }
