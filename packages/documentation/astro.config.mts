@@ -1,12 +1,12 @@
 import starlight from '@astrojs/starlight';
 import { defineConfig, passthroughImageService } from 'astro/config';
 import starlightTypeDoc, { typeDocSidebarGroup } from 'starlight-typedoc';
-import lit from '@astrojs/lit';
 
 import { seoConfig } from './src/utils/seoConfig';
 
 export default defineConfig({
 	site: seoConfig.baseURL,
+	scopedStyleStrategy: 'where',
 	integrations: [
 		starlight({
 			favicon: 'https://discord-components.js.org/favicons/favicon.ico',
@@ -518,9 +518,9 @@ export default defineConfig({
 				}
 			],
 			sidebar: [
-				{ slug: 'api/readme', label: 'README', items: [] },
-				{ slug: 'samples', items: [] }, //
-				{ label: 'Upgrading guides', collapsed: true, autogenerate: { collapsed: true, directory: 'upgrading/' } },
+				{ slug: 'api/readme', label: 'README' },
+				{ slug: 'samples' },
+				{ label: 'Upgrading guides', collapsed: true, items: [{ autogenerate: { collapsed: true, directory: 'upgrading' } }] },
 				typeDocSidebarGroup
 			],
 			plugins: [
@@ -541,8 +541,7 @@ export default defineConfig({
 					}
 				})
 			]
-		}),
-		lit()
+		})
 	],
 	image: { service: passthroughImageService() }
 });

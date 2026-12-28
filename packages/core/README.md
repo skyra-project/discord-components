@@ -110,6 +110,9 @@ your webpage.
 
 **This is an adaptation of [wc-discord-message] from [Danktuary]**
 
+For Node.js projects, use Node.js 24 or later. If you install with npm, use npm
+11 or later.
+
 ### Upgrading guide
 
 The source code and documentation of this package has been updated for version

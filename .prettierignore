@@ -3,5 +3,7 @@ dist/
 coverage/
 node_modules/
 .yarn/
+packages/documentation/.astro/
+packages/documentation/src/content/docs/api/
 *.png
 custom-elements.json

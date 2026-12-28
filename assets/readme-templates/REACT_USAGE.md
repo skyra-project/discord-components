@@ -18,6 +18,8 @@ For this reason we ship the package `@skyra/discord-components-react`.
 We sincerely hope that this situation will improve in the future, but no one
 knows what their plans are.
 
+The React package is ESM-only. Use `import` instead of CommonJS `require()`.
+
 ### Using the Discord font
 
 This library can use the Discord font if you load it into your project. You can

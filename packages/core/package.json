@@ -124,16 +124,16 @@
 	},
 	"dependencies": {
 		"@lit/context": "^1.1.6",
-		"lit": "^3.3.1"
+		"lit": "^3.3.3"
 	},
 	"devDependencies": {
-		"@custom-elements-manifest/analyzer": "^0.10.10",
-		"@favware/cliff-jumper": "^6.0.0",
-		"@web/dev-server": "^0.4.6",
-		"@web/dev-server-esbuild": "^1.0.4",
-		"concurrently": "^9.2.1",
+		"@custom-elements-manifest/analyzer": "^0.11.0",
+		"@favware/cliff-jumper": "^6.1.0",
+		"@web/dev-server": "^1.0.2",
+		"@web/dev-server-esbuild": "^2.0.1",
+		"concurrently": "^10.1.0",
 		"ts-lit-plugin": "^2.0.2",
-		"typescript": "^5.8.3"
+		"typescript": "^6.0.3"
 	},
 	"files": [
 		"dist/",
@@ -142,7 +142,8 @@
 		"CHANGELOG.md"
 	],
 	"engines": {
-		"node": ">=v18"
+		"node": ">=24",
+		"npm": ">=11"
 	},
 	"publishConfig": {
 		"access": "public"

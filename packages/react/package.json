@@ -4,41 +4,36 @@
 	"description": "React bindings for @skyra/discord-components-core",
 	"author": "@skyra",
 	"license": "MIT",
-	"main": "dist/cjs/index.cjs",
-	"module": "dist/esm/index.mjs",
-	"typings": "dist/cjs/index.d.cts",
+	"main": "dist/index.mjs",
+	"module": "dist/index.mjs",
+	"types": "dist/index.d.mts",
 	"type": "module",
 	"exports": {
-		"import": {
-			"types": "./dist/esm/index.d.mts",
-			"default": "./dist/esm/index.mjs"
-		},
-		"require": {
-			"types": "./dist/cjs/index.d.cts",
-			"default": "./dist/cjs/index.cjs"
+		".": {
+			"import": {
+				"types": "./dist/index.d.mts",
+				"default": "./dist/index.mjs"
+			}
 		}
 	},
 	"sideEffects": [
-		"./dist/cjs/index.cjs",
-		"./dist/esm/index.mjs"
+		"./dist/index.mjs"
 	],
 	"homepage": "https://github.com/skyra-project/discord-components/tree/main/packages/react#readme",
 	"scripts": {
-		"build": "tsup && yarn build:rename-esm-index",
-		"build:rename-esm-index": "node scripts/rename-esm-index.mjs",
+		"build": "tsdown",
 		"prepack": "yarn build"
 	},
 	"dependencies": {
 		"@lit/react": "^1.0.8",
 		"@skyra/discord-components-core": "workspace:^",
-		"react": "^19.2.0"
+		"react": "^19.3.1"
 	},
 	"devDependencies": {
-		"@types/react": "^19.2.2",
-		"colorette": "^2.0.20",
-		"rimraf": "^6.1.0",
-		"tsup": "^8.5.0",
-		"typescript": "^5.8.3"
+		"@types/react": "^19.3.4",
+		"rimraf": "^6.1.6",
+		"tsdown": "^0.23.13",
+		"typescript": "^6.0.3"
 	},
 	"peerDependencies": {
 		"react": "16.8.x || 17.x || 18.x || 19.x",
@@ -49,7 +44,8 @@
 		"CHANGELOG.md"
 	],
 	"engines": {
-		"node": ">=v18"
+		"node": ">=24",
+		"npm": ">=11"
 	},
 	"publishConfig": {
 		"access": "public"

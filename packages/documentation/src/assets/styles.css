@@ -1,17 +1,17 @@
-.action:where(.astro-button).primary {
+.docs-action.primary {
 	height: 3rem;
 	background: var(--sl-color-text-accent);
 	color: var(--sl-color-black);
 }
 
 @media (min-width: 50rem) {
-	.action:where(.astro-button) {
+	.docs-action {
 		font-size: var(--sl-text-base);
 		padding: 1rem 1.25rem;
 	}
 }
 
-.action:where(.astro-button) {
+.docs-action {
 	gap: 0.5em;
 	align-items: center;
 	border-radius: 999rem;

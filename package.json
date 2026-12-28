@@ -24,44 +24,31 @@
 		"build:documentation": "yarn workspace documentation build"
 	},
 	"devDependencies": {
-		"@commitlint/cli": "^20.1.0",
-		"@commitlint/config-conventional": "^20.0.0",
-		"@sapphire/prettier-config": "^2.0.0",
-		"@sapphire/ts-config": "^5.0.1",
-		"@types/node": "^24.10.0",
+		"@commitlint/cli": "^21.3.0",
+		"@commitlint/config-conventional": "^21.3.0",
+		"@sapphire/prettier-config": "^3.0.0",
+		"@sapphire/ts-config": "^6.0.0",
+		"@types/node": "^26.6.12",
 		"chalk-cli": "^6.0.0",
-		"eslint": "^9.39.1",
-		"eslint-config-neon": "^0.2.9",
-		"eslint-config-prettier": "^10.1.8",
-		"eslint-plugin-html": "^8.1.3",
-		"eslint-plugin-lit": "^2.1.1",
-		"eslint-plugin-lit-a11y": "^5.1.1",
-		"eslint-plugin-prettier": "^5.5.4",
-		"eslint-plugin-wc": "^3.0.2",
-		"lint-staged": "^16.2.6",
+		"eslint": "^10.17.0",
+		"eslint-config-neon": "^0.5.4",
+		"eslint-config-prettier": "^10.2.0",
+		"eslint-plugin-html": "^8.2.1",
+		"eslint-plugin-lit": "^2.4.0",
+		"eslint-plugin-lit-a11y": "^5.1.3",
+		"eslint-plugin-prettier": "^5.5.7",
+		"eslint-plugin-wc": "^3.1.1",
+		"lint-staged": "^17.7.1",
 		"markdown-toc": "^1.2.0",
-		"npm-run-all2": "^8.0.4",
-		"prettier": "^3.6.2",
-		"prettier-plugin-astro": "^0.14.1",
-		"react": "^19.2.0",
-		"rimraf": "^6.1.0",
-		"tsup": "^8.5.0",
-		"typescript": "^5.8.3"
+		"npm-run-all2": "^9.1.0",
+		"prettier": "^3.10.3",
+		"prettier-plugin-astro": "^1.1.2",
+		"react": "^19.3.1",
+		"rimraf": "^6.1.6",
+		"typescript": "^6.0.3"
 	},
 	"resolutions": {
-		"esbuild": "~0.25.12",
-		"@next/eslint-plugin-next": "npm:@favware/skip-dependency@latest",
-		"eslint-plugin-mdx": "npm:@favware/skip-dependency@latest",
-		"eslint-plugin-cypress": "npm:@favware/skip-dependency@latest",
-		"eslint-plugin-rxjs-angular": "npm:@favware/skip-dependency@latest",
-		"eslint-plugin-rxjs": "npm:@favware/skip-dependency@latest",
-		"eslint-plugin-svelte3": "npm:@favware/skip-dependency@latest",
-		"@angular-eslint/eslint-plugin": "npm:@favware/skip-dependency@latest",
-		"@angular-eslint/eslint-plugin-template": "npm:@favware/skip-dependency@latest",
-		"@angular-eslint/template-parser": "npm:@favware/skip-dependency@latest",
-		"astro-eslint-parser": "npm:@favware/skip-dependency@latest",
-		"eslint-plugin-astro": "npm:@favware/skip-dependency@latest",
-		"eslint-plugin-vue": "npm:@favware/skip-dependency@latest"
+		"@astrojs/starlight/@astrojs/mdx": "~8.1.6"
 	},
 	"commitlint": {
 		"extends": [
@@ -71,6 +58,10 @@
 	"lint-staged": {
 		"*": "prettier --ignore-unknown --write",
 		"*.{mjs,js,ts,tsx}": "eslint --fix"
+	},
+	"engines": {
+		"node": ">=24",
+		"npm": ">=11"
 	},
 	"packageManager": "yarn@4.10.3"
 }
