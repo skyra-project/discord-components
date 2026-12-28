@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file.
 
+# [5.0.0](https://github.com/skyra-project/discord-components/compare/v4.0.3...v5.0.0) - (2026-12-28)
+
+## 🚀 Features
+
+- Require Node.js 24 and ship ESM-only React bindings ([dbe4193](https://github.com/skyra-project/discord-components/commit/dbe4193e64a3ed8aee0f1eb46f438ad8db91c090))
+  - 💥 **BREAKING CHANGE:** The core and React packages now require Node.js 24 or
+later and npm 11 or later when using npm. The React package no longer
+supports CommonJS; use ESM imports instead.
+
 # [4.0.3](https://github.com/skyra-project/discord-components/compare/v4.0.2...v4.0.3) - (2026-12-28)
 
 ## 🐛 Bug Fixes
