@@ -48,7 +48,7 @@
 		"typescript": "^6.0.3"
 	},
 	"resolutions": {
-		"@astrojs/starlight/@astrojs/mdx": "~8.1.6"
+		"@astrojs/starlight/@astrojs/mdx": "~8.2.1"
 	},
 	"commitlint": {
 		"extends": [
@@ -63,5 +63,5 @@
 		"node": ">=24",
 		"npm": ">=11"
 	},
-	"packageManager": "yarn@4.10.3"
+	"packageManager": "yarn@4.19.0"
 }
